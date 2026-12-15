@@ -33,7 +33,7 @@
 
 **The tests hand your runner classes it has never seen. Your theme decides which properties a person should see and what your three checks prove about your model.** That's your three README lines, and your runner running your checks is what you show me.
 
-## 0. Start (5 min)
+## 0. Start
 
 **On a lab PC (browser only, no git):** your repository on GitHub → **Code → Download ZIP** → extract it → open the folder in Rider. Then, in **Rider's terminal** (**Alt+F12**):
 
@@ -65,7 +65,7 @@ dotnet ilspycmd src/Capstone.Core/bin/Debug/net9.0/Capstone.Core.dll -t Capstone
 
 **Looking for the syntax?** The [C# phrasebook](https://x86bogdan.github.io/fcpl-2026/cheatsheet/#lab12) has today's C# next to Java and C++, with the errors you're likely to meet.
 
-## 1. An attribute of your own (10 min)
+## 1. An attribute of your own
 
 An attribute is a class. Putting one on something stores a note in the compiled assembly. **It does nothing by itself.** It only matters because some code goes looking for it. `[JsonPropertyName]` works because `System.Text.Json` reads it. `[Fact]` works because xUnit reads it. Today you write both halves.
 
@@ -86,7 +86,7 @@ Put it on the properties of your model that a person should see: **at least two 
 
 Name yours whatever fits (`[Column]`, `[Label]`, `[Display]`), but **write it yourself** in `Capstone.Core`. `System.ComponentModel`'s attributes don't count. The only rule the tests hold you to: **the label is the constructor's first argument, and it's a string.**
 
-## 2. `Describe`: the feature it drives (15 min)
+## 2. `Describe`: the feature it drives
 
 ```csharp
 public static IReadOnlyList<DetailRow> Describe(object item)
@@ -107,7 +107,7 @@ It never names one of your types. **It works on any object**, and the tests chec
 
 **The value is `ToString()`.** A property whose type has no `ToString()` of its own shows as its type's name (`Capstone.Core.Model.Trainer`). Give that type a `ToString()`.
 
-## 3. The runner (25 min)
+## 3. The runner
 
 Open `contracts/SharpQuest.Contracts.Tests/Support/StudentCode.cs` first. `GetTypes()`, `IsAssignableFrom`, `Activator.CreateInstance`: that's how every test since week 2 found your code. A runner is the same thing, pointed at methods.
 
@@ -138,7 +138,7 @@ Each rule below is a check. Each one is something xUnit does, and something that
 >
 > **And about blocking.** In Lab 09 a check refused `.Result` in a view model, because it freezes the window. A console runner has no window and nothing else to do while it waits, so here, blocking is right. `GetAwaiter().GetResult()` rather than `.Wait()`: it rethrows the check's own exception, not an `AggregateException` around it.
 
-## 4. `RunAll`, and checks of your own (10 min)
+## 4. `RunAll`, and checks of your own
 
 `RunAll(Assembly, Type marker)`: every class in the assembly that has at least one marked method, run with `Run`. **Skip abstract classes** (you can't create them); a class that derives from one runs the checks it inherits.
 
@@ -161,7 +161,7 @@ public sealed class PokedexChecks
 
 A check fails by throwing. That's all `Assert.Equal` has ever done. **They have to call your own code** (the tests read the compiled checks to make sure), and they have to pass.
 
-## 5. Use them (5 min, optional)
+## 5. Use them (optional)
 
 In `Capstone.App`, two commands:
 
@@ -172,7 +172,7 @@ dotnet run --project src/Capstone.App -- --show pkmn-025    # one item's details
 
 Then add `[Show]` to one more property and run `--show` again. **The screen changed, and you didn't touch the screen.** That's what "attribute-driven" means. If you have Lab 09's window, a details panel bound to `Describe(selected)` gets the same for free.
 
-## 6. Push (5 min)
+## 6. Push
 
 ```
 sq test

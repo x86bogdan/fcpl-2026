@@ -25,7 +25,7 @@
 
 **The tests open your file and read it. Your theme decides what the parent is**: a trainer, a playlist, a team, a table at the café. That's your three README lines, and the migration is what you walk me through.
 
-## 0. Start (5 min)
+## 0. Start
 
 **On a lab PC (browser only, no git):** your repository on GitHub → **Code → Download ZIP** → extract it → open the folder in Rider. Then, in **Rider's terminal** (**Alt+F12**):
 
@@ -50,7 +50,7 @@ Lab 11 shows as *not started*; Labs 02–10 should still be green.
 
 **Looking for the syntax?** The [C# phrasebook](https://x86bogdan.github.io/fcpl-2026/cheatsheet/#lab11) has today's C# next to Java and C++, with the errors you're likely to meet.
 
-## 1. The packages (5 min)
+## 1. The packages
 
 In `src/Capstone.Core/Capstone.Core.csproj`:
 
@@ -61,9 +61,9 @@ In `src/Capstone.Core/Capstone.Core.csproj`:
 </ItemGroup>
 ```
 
-**No versions.** `Directory.Packages.props` already pins them for everyone. The database code goes in `Capstone.Core`, next to Lab 08's file: storage is part of the model, and the console app, the window and the API all use it.
+**No versions.** `Directory.Packages.props` already pins them for everyone. **These two are all you add.** `…Sqlite` brings the SQLite driver (`Microsoft.Data.Sqlite`) and the SQLite engine itself for Windows, Linux and macOS, so there's nothing to install on the machine. `…Design` is only for `dotnet ef`. Don't add `Microsoft.Data.Sqlite` or a `SQLitePCLRaw` package yourself: you'd get a second version to keep in step. The database code goes in `Capstone.Core`, next to Lab 08's file: storage is part of the model, and the console app, the window and the API all use it.
 
-## 2. Rows and a context (20 min)
+## 2. Rows and a context
 
 Your domain classes validate in their setters and are often abstract. A database row wants neither. So, as in Lab 08, give the database a shape of its own: **one row class per table**, the same fields as your DTO, plus the two things only a table needs.
 
@@ -111,7 +111,7 @@ public sealed class CapstoneDb(DbContextOptions<CapstoneDb> options) : DbContext
 
 `dotnet ef` also needs to know how to make a `CapstoneDb` without running your program: a four-line `IDesignTimeDbContextFactory<CapstoneDb>` in the same project. The reference has one to copy.
 
-## 3. The migration (15 min)
+## 3. The migration
 
 ```
 dotnet ef migrations add InitialCreate --project src/Capstone.Core --output-dir Data/Migrations
@@ -123,7 +123,7 @@ Then, whenever you change the model (a column, a relationship), add another migr
 
 > **Read it, really.** The reference's first migration made the Pokémon `Id` column nullable, even though the C# property is a non-nullable `required string`. One `IsRequired()` fixed it. Nothing failed until someone read the file.
 
-## 4. The store (25 min)
+## 4. The store
 
 `ILab11Wiring.Open(path)` returns an `IItemDatabase`: your Lab 02 store, plus the relationship. It creates the folder if needed and brings the database up to date:
 
@@ -175,7 +175,7 @@ public void Assign(string itemId, string group)
 }
 ```
 
-## 5. The payoff (5 min, optional)
+## 5. The payoff (optional)
 
 Open your Lab 10 `AddCatalogue`. Swap the registration:
 
@@ -190,7 +190,7 @@ Add `"Database": "data/pokedex.db"` under `Capstone` in `appsettings.json`, run 
 
 *(Opening a DbContext per call is also what makes this store safe as a singleton: a single DbContext shared by concurrent requests isn't.)*
 
-## 6. Push (5 min)
+## 6. Push
 
 ```
 sq test
